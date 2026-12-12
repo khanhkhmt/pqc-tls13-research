@@ -12,7 +12,7 @@ Dự án thực nghiệm và benchmark hiệu năng trên **Windows thuần (Win
 ```text
 pqc-tls13-research/
 ├── pqc_tls13_benchmark.ipynb     # Toàn bộ code benchmark, demo TLS 1.3, vẽ biểu đồ & kết quả
-├── README.md                     # Hướng dẫn cài đặt Windows, chạy notebook và nhật ký xử lý lỗi
+├── README.md                     # Hướng dẫn cài đặt trên Windows và cách chạy notebook
 ├── requirements.txt              # Danh sách thư viện Python cần cài
 ├── libs/
 │   └── oqs.dll                   # Thư viện C liboqs 0.16.0 (Windows x64 độc lập, nạp trực tiếp cho liboqs-python)
@@ -105,35 +105,3 @@ Notebook sẽ tự động tìm `C:\msys64\ucrt64\bin\openssl.exe`.
   ```powershell
   jupyter nbconvert --to notebook --execute --inplace pqc_tls13_benchmark.ipynb
   ```
-
----
-
-## 5. Nhật ký các lỗi thực tế đã gặp khi cài đặt & Cách khắc phục (Troubleshooting)
-
-### Lỗi 1: `conda-forge` không có `liboqs` cho Windows & `pip install liboqs-python` đòi Visual Studio C++ Build Tools
-- **Hiện tượng:** `conda search -c conda-forge liboqs` không có bản `win-64`. Còn `liboqs-python` trên PyPI chỉ chứa lớp Python wrapper (không kèm DLL), nếu không tìm thấy `oqs.dll` trên máy thì sẽ tự gọi `git`, `cmake` và `MSVC` (~6 GB) để compile từ mã nguồn.
-- **Cách khắc phục:** Cài gói binary chính thức `mingw-w64-ucrt-x86_64-liboqs` qua **MSYS2** (~100 MB) để lấy file DLL độc lập, đặt vào `libs/oqs.dll` và thêm `libs/` vào `PATH` / `os.add_dll_directory()` trước khi `import oqs`.
-
-### Lỗi 2: File DLL từ MSYS2 tên là `liboqs-9.dll` nên `liboqs-python` không tự tìm thấy
-- **Hiện tượng:** MSYS2 xuất ra file `liboqs-9.dll` (cho `liboqs 0.16.0`), trong khi `liboqs-python` tìm tên `oqs.dll` trên Windows.
-- **Cách khắc phục:** Đổi tên/copy `liboqs-9.dll` thành `libs/oqs.dll` (cùng phiên bản `0.16.0` khớp với `liboqs-python 0.16.0.2`).
-
-### Lỗi 3: `pacman` báo `error: failed retrieving file ... from mirror.msys2.org : The requested URL returned error: 403`
-- **Hiện tượng:** Mirror chính của MSYS2 đôi khi trả về lỗi HTTP 403 trong quá trình tải gói.
-- **Cách khắc phục:** Không cần lo lắng — `pacman` tự động chuyển sang mirror dự phòng và cài bình thường (nếu toàn bộ mirror lỗi mạng, chỉ cần chạy lại lệnh).
-
-### Lỗi 4: OpenSSL trên Windows báo `Can't open "C:\Program Files\Common Files\ssl\/openssl.cnf" for reading`
-- **Hiện tượng:** Lệnh `openssl req` tạo chứng chỉ thất bại vì biến môi trường `OPENSSL_CONF` trên Windows chưa được thiết lập.
-- **Cách khắc phục:** Phần 4 trong notebook tự động sinh file `certs/openssl_min.cnf` và truyền `-config certs/openssl_min.cnf`.
-
-### Lỗi 5: OpenSSL 3.5 báo `Verify return code: 26 (unsuitable certificate purpose)` và `num=79:invalid CA certificate`
-- **Hiện tượng:** OpenSSL 3.5 kiểm tra chặt X.509v3 nên từ chối chứng chỉ CA tự ký thiếu trường `basicConstraints = critical, CA:TRUE`.
-- **Cách khắc phục:** Bổ sung đầy đủ 2 khối extension `[v3_ca]` và `[v3_server]` (`extendedKeyUsage = serverAuth`, `subjectAltName = DNS:localhost, IP:127.0.0.1`) vào `certs/openssl_min.cnf`. Sau khi sửa, tất cả 7 kịch bản TLS 1.3 đều đạt `Verify return code: 0 (ok)`.
-
-### Lỗi 6: `openssl s_server -groups ML-KEM-512` bị lỗi / không khởi động được
-- **Hiện tượng:** Truyền tên nhóm có dấu gạch ngang (`ML-KEM-512`) khiến OpenSSL 3.5 không nhận diện.
-- **Cách khắc phục:** Kiểm tra bằng `openssl list -tls-groups` — trong OpenSSL 3.5, tên nhóm TLS 1.3 thuần ML-KEM **viết liền không gạch ngang**: `MLKEM512`, `MLKEM768`, `MLKEM1024`, và nhóm lai là `X25519MLKEM768`.
-
-### Lỗi 7: Đo độ trễ bằng `openssl s_client -www` bị cộng thêm ~1000 ms chờ đóng kết nối
-- **Hiện tượng:** Gọi lặp `openssl s_client` trên Windows bị dính ~1 giây thời gian chờ đóng socket nên mọi kịch bản đều ~1040 ms.
-- **Cách khắc phục:** Tách rõ 2 phép đo: dùng `openssl s_client` để lấy chính xác dòng `SSL handshake has read X bytes and written Y bytes`, và dùng công cụ đo chuyên dụng **`openssl s_time -new -tls1_3`** kết hợp `OPENSSL_CONF` (`Groups = ...`) để đo tốc độ bắt tay thuần chính xác tới từng mili-giây.
