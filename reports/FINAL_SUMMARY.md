@@ -33,7 +33,7 @@
 | Tính đúng đắn | PASS | 112/112 kiểm thử, `results/logs/tests.xml`; đối chứng chéo ba bản cài đặt |
 | TLS 1.3 thật | PASS | 60.000/60.000 full handshake, không fallback |
 | Benchmark | PASS | `results/raw/`; 10.000 mẫu mỗi phép, 5.000 handshake mỗi cấu hình. Sinh khoá RSA chỉ 200 mẫu |
-| Độ lặp lại | PASS trên Ubuntu | Chạy hai lần; `analyze` tạo lại bảng và hình từ dữ liệu thô |
+| Tái lập | PASS trên Ubuntu | Đo hai lượt, lệch điển hình 0,3 % ở full handshake. Clone mới từ GitHub, dựng lại thư viện từ đầu: 112/112 kiểm thử đạt, `analyze` cho bảng và hình giống hệt từng byte. Chưa thử trên máy thứ hai |
 | Chạy trên Windows | **BLOCKED** | Không có máy Windows để thử. Mã Python có nhánh cho Windows, phần C cần WSL2 |
 | Biểu đồ | PASS | 14 biểu đồ 300 DPI, `results/charts/` |
 | Tài liệu | PASS | README, 4 tài liệu, 4 báo cáo, notebook |

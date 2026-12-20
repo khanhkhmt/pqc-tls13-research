@@ -11,7 +11,7 @@ Yêu cầu: Linux x86-64 (Ubuntu 24.04 đã thử), Python ≥ 3.12 kèm `venv`,
 ```bash
 git clone https://github.com/khanhkhmt/pqc-tls13-research.git
 cd pqc-tls13-research
-bash scripts/setup_env.sh                       # build OpenSSL 3.5.10 và liboqs 0.17.0 vào .deps/
+bash scripts/setup_env.sh                       # build OpenSSL 3.5.10 và liboqs 0.17.0 vào .deps/, khoảng 2 phút trên i7-1255U
 
 PY=.deps/venv/bin/python
 $PY scripts/run.py check                        # xem cấu hình máy và phiên bản
@@ -20,7 +20,7 @@ $PY scripts/run.py demo TLS-07 --text "Xin chào"   # gửi/nhận dữ liệu q
 $PY scripts/run.py bench-algo                   # đo thuật toán
 $PY scripts/run.py bench-tls                    # đo TLS 1.3
 $PY scripts/run.py analyze                      # tạo lại bảng và biểu đồ từ results/raw
-$PY scripts/run.py all                          # tất cả các bước trên
+$PY scripts/run.py all                          # test + đo + analyze, khoảng 9 phút
 ```
 
 Thêm `--pilot` vào `bench-algo` hoặc `bench-tls` để chạy thử dưới một phút vào thư mục tạm, không ghi đè kết quả.
