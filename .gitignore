@@ -1,5 +1,16 @@
 __pycache__/
 *.pyc
-certs/
+.ipynb_checkpoints/
+.pytest_cache/
 .venv/
 venv/
+# môi trường build cục bộ và khoá/chứng chỉ TLS sinh khi chạy
+.deps/
+certs/
+*.key
+*.pem
+# PDF bài báo: không phân phối lại, xem docs/REFERENCES.md
+papers/
+*.pdf
+notebooks/legacy_windows/certs/
+notebooks/legacy_windows/results/
