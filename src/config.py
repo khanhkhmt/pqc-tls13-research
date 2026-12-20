@@ -13,6 +13,7 @@ RESULTS = ROOT / "results"
 RAW, PROCESSED, CHARTS, LOGS = (RESULTS / d for d in ("raw", "processed", "charts", "logs"))
 
 CLASSICAL, HYBRID, PQC = "Classical", "Hybrid", "Post-Quantum"
+MIXED = "Classical KEX + PQC signature"     # không phải hybrid: chỉ có X25519 bảo vệ khoá phiên
 
 
 @dataclass(frozen=True)
@@ -94,7 +95,7 @@ TLS_CONFIGS = [
     TlsConfig("TLS-05", "X25519MLKEM768", "ECDSA-P256", HYBRID, True),
     TlsConfig("TLS-06", "MLKEM768", "ML-DSA-65", PQC, True),
     TlsConfig("TLS-07", "X25519MLKEM768", "ML-DSA-65", HYBRID, True),
-    TlsConfig("TLS-08", "X25519", "ML-DSA-65", HYBRID, False),
+    TlsConfig("TLS-08", "X25519", "ML-DSA-65", MIXED, False),
     TlsConfig("TLS-09", "X25519", "RSA-2048", CLASSICAL, False),
     TlsConfig("TLS-10", "X25519MLKEM768", "RSA-2048", HYBRID, False),
     TlsConfig("TLS-11", "MLKEM512", "ML-DSA-44", PQC, False),

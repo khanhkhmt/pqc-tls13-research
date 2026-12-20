@@ -26,6 +26,8 @@
 #define CIPHER "TLS_AES_256_GCM_SHA384"
 #define SMALL 1024
 #define BULK (1024 * 1024)
+#define ECHO_SETTLE 10   /* lượt echo bỏ qua sau lượt đầu */
+#define ECHO_N 50        /* lượt echo lấy trung vị cho mỗi kết nối */
 
 struct shared {                     /* server ghi, client đọc sau khi server đã đóng kết nối */
     volatile long done;
@@ -93,7 +95,8 @@ static void server(int ls, const char *cert, const char *key, long total, int cp
         if (ok && rd(s, buf, 1)) {
             size_t w;
             if (buf[0] == 'A') {                     /* app: echo 1 KiB rồi gửi 1 MiB */
-                if (rd(s, buf, SMALL)) SSL_write_ex(s, buf, SMALL, &w);
+                for (int e = 0; e < 1 + ECHO_SETTLE + ECHO_N; e++)
+                    if (!rd(s, buf, SMALL) || SSL_write_ex(s, buf, SMALL, &w) != 1) break;
                 if (rd(s, buf, 1)) SSL_write_ex(s, buf, BULK, &w);
             } else if (buf[0] == 'D') {              /* demo: trả lời văn bản */
                 size_t n; char out[700];
@@ -117,6 +120,8 @@ static void server(int ls, const char *cert, const char *key, long total, int cp
 /* ---------- client ---------- */
 static SSL_SESSION *ticket;
 static int on_ticket(SSL *s, SSL_SESSION *n) { (void)s; SSL_SESSION_free(ticket); ticket = n; return 1; }
+
+static int cmp_u64(const void *a, const void *b) { uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b; return (x > y) - (x < y); }
 
 static const char *why = "";
 static int verify_state(SSL *s, int want_resumed) {
@@ -168,7 +173,7 @@ int main(int argc, char **argv) {
 
     unsigned char *buf = calloc(1, BULK);
     long fails = 0; uint64_t wall0 = 0;
-    if (!inspect && !demo) printf("index,ok,tcp_connect_ns,client_hs_ns,server_hs_ns,client_cpu_ns,server_cpu_ns,bytes_c2s,bytes_s2c,app_rtt_ns,bulk_ns\n");
+    if (!inspect && !demo) printf("index,ok,tcp_connect_ns,client_hs_ns,server_hs_ns,client_cpu_ns,server_cpu_ns,bytes_c2s,bytes_s2c,app_first_rtt_ns,app_rtt_ns,bulk_ns\n");
     for (long i = 0; i < total; i++) {
         long rec = i - (total - n);                   /* < 0: làm nóng / lấy ticket đầu tiên */
         if (rec == 0) wall0 = now_ns();
@@ -184,13 +189,20 @@ int main(int argc, char **argv) {
         uint64_t c0 = cpu_ns(); t0 = now_ns();
         int ok = SSL_connect(s) == 1;
         uint64_t hs = now_ns() - t0, cpu = cpu_ns() - c0;
-        uint64_t in = BIO_number_read(SSL_get_rbio(s)), out = BIO_number_written(SSL_get_wbio(s)), rtt = 0, bulk = 0;
+        uint64_t in = BIO_number_read(SSL_get_rbio(s)), out = BIO_number_written(SSL_get_wbio(s)), rtt = 0, first = 0, bulk = 0;
         if (!ok) { why = ERR_reason_error_string(ERR_peek_last_error()); if (!why) why = "ket noi bi dong"; if (inspect || demo) ERR_print_errors_fp(stderr); }
         else ok = verify_state(s, want);
         size_t w;
         if (ok && app) {
             SSL_write_ex(s, "A", 1, &w);
-            t0 = now_ns(); ok = SSL_write_ex(s, buf, SMALL, &w) == 1 && rd(s, buf, SMALL); rtt = now_ns() - t0;
+            /* Lượt đầu đo riêng: lúc đó server còn đang xử lý Finished nên số đo lẫn phần đuôi của handshake. */
+            uint64_t e[ECHO_N];
+            for (int k = 0; ok && k < 1 + ECHO_SETTLE + ECHO_N; k++) {
+                t0 = now_ns(); ok = SSL_write_ex(s, buf, SMALL, &w) == 1 && rd(s, buf, SMALL);
+                uint64_t d = now_ns() - t0;
+                if (k == 0) first = d; else if (k > ECHO_SETTLE) e[k - 1 - ECHO_SETTLE] = d;
+            }
+            if (ok) { qsort(e, ECHO_N, sizeof e[0], cmp_u64); rtt = e[ECHO_N / 2]; }
             t0 = now_ns(); ok = ok && SSL_write_ex(s, "B", 1, &w) == 1 && rd(s, buf, BULK); bulk = now_ns() - t0;
         } else if (ok && demo) {
             X509 *x = SSL_get0_peer_certificate(s); const char *sn = NULL; SSL_get0_peer_signature_name(s, &sn);
@@ -221,8 +233,9 @@ int main(int argc, char **argv) {
         __sync_synchronize();
         if (!ok) { fails++; if (fails == 1) fprintf(stderr, "HANDSHAKE THAT BAI: %s\n", why); }
         if (rec >= 0 && !inspect && !demo)
-            printf("%ld,%d,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n", rec, ok, (unsigned long long)tcp, (unsigned long long)hs, (unsigned long long)sh->s[i].hs_ns,
-                   (unsigned long long)cpu, (unsigned long long)sh->s[i].cpu_ns, (unsigned long long)out, (unsigned long long)in, (unsigned long long)rtt, (unsigned long long)bulk);
+            printf("%ld,%d,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n", rec, ok, (unsigned long long)tcp, (unsigned long long)hs, (unsigned long long)sh->s[i].hs_ns,
+                   (unsigned long long)cpu, (unsigned long long)sh->s[i].cpu_ns, (unsigned long long)out, (unsigned long long)in,
+                   (unsigned long long)first, (unsigned long long)rtt, (unsigned long long)bulk);
         ERR_clear_error();
     }
     uint64_t wall = now_ns() - wall0;
