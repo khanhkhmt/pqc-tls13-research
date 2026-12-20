@@ -175,4 +175,4 @@ def build():
         for n, g in ((a.name, py[py.algorithm == a.name].set_index("op").median_us) for a in KEX + SIG if a.name in set(py.algorithm))]),
         "", "Trung vị, µs. Gói `cryptography` tự đóng gói OpenSSL khác với bản dùng ở mục 1 và 2."]
     (config.RESULTS / "SUMMARY_TABLES.md").write_text("\n".join(md) + "\n")
-    print(f"đã tạo {len(list(config.CHARTS.glob('*.png')))} biểu đồ và SUMMARY_TABLES.md trong {config.RESULTS}")
+    print(f"đã tạo {len(list(config.CHARTS.glob('*.png')))} biểu đồ và SUMMARY_TABLES.md trong {config.RESULTS.name}/")

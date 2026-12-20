@@ -12,6 +12,7 @@ Thêm --pilot để chạy thử nhanh vào thư mục tạm, không ghi đè re
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -49,6 +50,8 @@ def main():
         config.LOGS.mkdir(parents=True, exist_ok=True)
         rc = subprocess.run([sys.executable, "-m", "pytest", "-q", str(ROOT / "tests"), f"--junitxml={config.LOGS / 'tests.xml'}",
                              "-o", "junit_family=xunit1"], cwd=ROOT).returncode
+        xml = config.LOGS / "tests.xml"
+        xml.write_text(re.sub(r' hostname="[^"]*"', "", xml.read_text(encoding="utf-8")), encoding="utf-8")   # không công bố tên máy
         if rc or a.command == "test":
             return rc
     if a.command in ("bench-algo", "bench-tls", "all"):

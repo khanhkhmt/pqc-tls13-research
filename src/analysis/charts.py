@@ -113,7 +113,7 @@ def algorithm_charts(prim, sizes):
             lo, hi = sorted((int(r.public_key), int(r.private_key)))
             if lo != hi:
                 ax.annotate(_bytes(lo), (lo, y), xytext=(-7, 0), textcoords="offset points", va="center", ha="right", fontsize=7.5)
-            ax.annotate(_bytes(hi), (hi, y), xytext=(7, 0), textcoords="offset points", va="center", fontsize=7.5)
+            ax.annotate(_bytes(hi) + ("  (cả hai khoá)" if lo == hi else ""), (hi, y), xytext=(7, 0), textcoords="offset points", va="center", fontsize=7.5)
         ax.set_yticks(range(len(names)), names)
         ax.set_ylim(len(names) - 0.4, -0.6)
         ax.set_xscale("log")
@@ -263,7 +263,8 @@ def tls_charts(tls, inspect, memory):
         r = t.loc[i]
         ax.plot(r.bytes_total, r.median_us / 1000, "o", ms=9, color=COLOR[TLS_BY_ID[i].family], mec="white", mew=1.5)
         below = i in ("TLS-02", "TLS-06")
-        ax.annotate(i, (r.bytes_total, r.median_us / 1000), xytext=(7, -11 if below else 4), textcoords="offset points", fontsize=8)
+        ax.annotate(i, (r.bytes_total, r.median_us / 1000), xytext=(-7 if i == "TLS-08" else 7, -11 if below else 4), textcoords="offset points",
+                    ha="right" if i == "TLS-08" else "left", fontsize=8)
     ax.set_xscale("log")
     ax.set_xticks([1000, 2000, 5000, 10000, 20000])
     ax.minorticks_off()
@@ -272,7 +273,7 @@ def tls_charts(tls, inspect, memory):
     ax.set_xlabel("byte truyền trong handshake (thang log)")
     ax.set_ylabel("trung vị độ trễ (ms)")
     ax.set_title("Đánh đổi giữa độ trễ và dung lượng: càng gần góc trái dưới càng tốt")
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _vi(f"{v:.1f}")))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _vi(f"{v:.2f}")))
     _family_legend(ax, [*FAMS, MIXED], loc="upper center", bbox_to_anchor=(0.45, -0.12), ncol=2)
     _save(fig, "fig12_latency_vs_bytes.png", "\n".join(" · ".join(f"{i}: {TLS_BY_ID[i].label}" for i in ids[k:k + 3]) for k in range(0, 12, 3)))
 
