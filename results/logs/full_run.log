@@ -1,0 +1,30 @@
+........................................................................ [ 64%]
+........................................                                 [100%]
+112 passed in 3.35s
+liboqs-python faulthandler is disabled
+[16:14:09] 12th Gen Intel(R) Core(TM) i7-1255U | OpenSSL 3.5.10 1 Dec 2026 | liboqs 0.17.0 | tải nền 0.7
+[16:14:57] mật mã nguyên thuỷ: xong batch 1/5
+[16:15:46] mật mã nguyên thuỷ: xong batch 2/5
+[16:16:32] mật mã nguyên thuỷ: xong batch 3/5
+[16:17:20] mật mã nguyên thuỷ: xong batch 4/5
+[16:18:07] mật mã nguyên thuỷ: xong batch 5/5
+[16:19:41] rejection sampling: đo thời gian rồi đếm vòng lặp bằng bản tham chiếu
+[16:20:57] tầng Python: xong
+[16:21:12] TLS full: xong batch 1/5
+[16:21:26] TLS full: xong batch 2/5
+[16:21:41] TLS full: xong batch 3/5
+[16:21:56] TLS full: xong batch 4/5
+[16:22:11] TLS full: xong batch 5/5
+[16:22:14] TLS resume: xong batch 1/5
+[16:22:17] TLS resume: xong batch 2/5
+[16:22:20] TLS resume: xong batch 3/5
+[16:22:23] TLS resume: xong batch 4/5
+[16:22:26] TLS resume: xong batch 5/5
+[16:22:33] TLS app: xong batch 1/5
+[16:22:41] TLS app: xong batch 2/5
+[16:22:48] TLS app: xong batch 3/5
+[16:22:56] TLS app: xong batch 4/5
+[16:23:04] TLS app: xong batch 5/5
+[16:23:04] hoàn tất sau 535 giây
+đã tạo 14 biểu đồ và SUMMARY_TABLES.md trong results
+exit 0

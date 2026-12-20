@@ -1,0 +1,4 @@
+algorithm,messages,expected_iterations_fips204,mean_iterations,mean_iterations_se,max_iterations,setup_us,per_iteration_us,r2,chi2_p_geometric
+ML-DSA-44,1000,4.2500,4.3550,0.1249,28,74.5833,65.6560,0.9996,0.0506
+ML-DSA-65,1000,5.1000,5.2730,0.1604,39,114.2125,91.1948,0.9992,0.1410
+ML-DSA-87,1000,3.8500,3.9580,0.1132,34,173.9831,129.9398,0.9987,0.8436

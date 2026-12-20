@@ -1,0 +1,10 @@
+algorithm,condition,n,cv_within_batch_pct
+ML-DSA-44,hedged_fixed_msg,10000,69.7092
+ML-DSA-44,deterministic_fixed_msg,10000,3.7705
+ML-DSA-44,deterministic_varying_msg,10000,69.4581
+ML-DSA-65,hedged_fixed_msg,10000,71.8562
+ML-DSA-65,deterministic_fixed_msg,10000,3.3328
+ML-DSA-65,deterministic_varying_msg,10000,72.4695
+ML-DSA-87,hedged_fixed_msg,10000,63.7779
+ML-DSA-87,deterministic_fixed_msg,10000,3.1620
+ML-DSA-87,deterministic_varying_msg,10000,62.4006

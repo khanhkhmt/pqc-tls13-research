@@ -1,0 +1,638 @@
+[
+ {
+  "id": "TLS-01",
+  "label": "X25519 + RSA-3072",
+  "version": "TLSv1.3",
+  "group": "x25519",
+  "peer_signature": "rsa_pss_rsae_sha256",
+  "certificate_verify_scheme": "0x0804",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 1098,
+  "cert_signature": "RSA-SHA256",
+  "bytes_c2s": 275,
+  "bytes_s2c": 1782,
+  "client_heap_peak_bytes": 78665,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 190
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 122
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 1111
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 392
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-02",
+  "label": "X25519 + ECDSA-P256",
+  "version": "TLSv1.3",
+  "group": "x25519",
+  "peer_signature": "ecdsa_secp256r1_sha256",
+  "certificate_verify_scheme": "0x0403",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 445,
+  "cert_signature": "ecdsa-with-SHA256",
+  "bytes_c2s": 273,
+  "bytes_s2c": 816,
+  "client_heap_peak_bytes": 77489,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 188
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 122
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 458
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 79
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-03",
+  "label": "ECDHE P-256 + ECDSA-P256",
+  "version": "TLSv1.3",
+  "group": "secp256r1",
+  "peer_signature": "ecdsa_secp256r1_sha256",
+  "certificate_verify_scheme": "0x0403",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 445,
+  "cert_signature": "ecdsa-with-SHA256",
+  "bytes_c2s": 306,
+  "bytes_s2c": 848,
+  "client_heap_peak_bytes": 80169,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 221
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 155
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 458
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 78
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-04",
+  "label": "X25519MLKEM768 + RSA-3072",
+  "version": "TLSv1.3",
+  "group": "X25519MLKEM768",
+  "peer_signature": "rsa_pss_rsae_sha256",
+  "certificate_verify_scheme": "0x0804",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 1098,
+  "cert_signature": "RSA-SHA256",
+  "bytes_c2s": 1451,
+  "bytes_s2c": 2870,
+  "client_heap_peak_bytes": 89769,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 1366
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 1210
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 1111
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 392
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-05",
+  "label": "X25519MLKEM768 + ECDSA-P256",
+  "version": "TLSv1.3",
+  "group": "X25519MLKEM768",
+  "peer_signature": "ecdsa_secp256r1_sha256",
+  "certificate_verify_scheme": "0x0403",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 445,
+  "cert_signature": "ecdsa-with-SHA256",
+  "bytes_c2s": 1449,
+  "bytes_s2c": 1903,
+  "client_heap_peak_bytes": 88597,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 1364
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 1210
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 458
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 78
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-06",
+  "label": "ML-KEM-768 + ML-DSA-65",
+  "version": "TLSv1.3",
+  "group": "MLKEM768",
+  "peer_signature": "mldsa65",
+  "certificate_verify_scheme": "0x0905",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 5571,
+  "cert_signature": "id-ml-dsa-65",
+  "bytes_c2s": 1417,
+  "bytes_s2c": 10236,
+  "client_heap_peak_bytes": 163218,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 1332
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 1178
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 5584
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 3317
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-07",
+  "label": "X25519MLKEM768 + ML-DSA-65",
+  "version": "TLSv1.3",
+  "group": "X25519MLKEM768",
+  "peer_signature": "mldsa65",
+  "certificate_verify_scheme": "0x0905",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 5571,
+  "cert_signature": "id-ml-dsa-65",
+  "bytes_c2s": 1449,
+  "bytes_s2c": 10268,
+  "client_heap_peak_bytes": 163914,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 1364
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 1210
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 5584
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 3317
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-08",
+  "label": "X25519 + ML-DSA-65",
+  "version": "TLSv1.3",
+  "group": "x25519",
+  "peer_signature": "mldsa65",
+  "certificate_verify_scheme": "0x0905",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 5571,
+  "cert_signature": "id-ml-dsa-65",
+  "bytes_c2s": 273,
+  "bytes_s2c": 9180,
+  "client_heap_peak_bytes": 152806,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 188
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 122
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 5584
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 3317
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-09",
+  "label": "X25519 + RSA-2048",
+  "version": "TLSv1.3",
+  "group": "x25519",
+  "peer_signature": "rsa_pss_rsae_sha256",
+  "certificate_verify_scheme": "0x0804",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 842,
+  "cert_signature": "RSA-SHA256",
+  "bytes_c2s": 275,
+  "bytes_s2c": 1398,
+  "client_heap_peak_bytes": 77149,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 190
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 122
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 855
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 264
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-10",
+  "label": "X25519MLKEM768 + RSA-2048",
+  "version": "TLSv1.3",
+  "group": "X25519MLKEM768",
+  "peer_signature": "rsa_pss_rsae_sha256",
+  "certificate_verify_scheme": "0x0804",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 842,
+  "cert_signature": "RSA-SHA256",
+  "bytes_c2s": 1451,
+  "bytes_s2c": 2486,
+  "client_heap_peak_bytes": 87593,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 1366
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 1210
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 855
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 264
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-11",
+  "label": "ML-KEM-512 + ML-DSA-44",
+  "version": "TLSv1.3",
+  "group": "MLKEM512",
+  "peer_signature": "mldsa44",
+  "certificate_verify_scheme": "0x0904",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 4042,
+  "cert_signature": "id-ml-dsa-44",
+  "bytes_c2s": 1033,
+  "bytes_s2c": 7498,
+  "client_heap_peak_bytes": 130033,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 948
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 858
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 4055
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 2428
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ },
+ {
+  "id": "TLS-12",
+  "label": "ML-KEM-1024 + ML-DSA-87",
+  "version": "TLSv1.3",
+  "group": "MLKEM1024",
+  "peer_signature": "mldsa87",
+  "certificate_verify_scheme": "0x0906",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "verify_result": "ok",
+  "cert_der_bytes": 7529,
+  "cert_signature": "id-ml-dsa-87",
+  "bytes_c2s": 1801,
+  "bytes_s2c": 13992,
+  "client_heap_peak_bytes": 212664,
+  "finished_len": 48,
+  "messages": [
+   {
+    "type": 1,
+    "from": "client",
+    "bytes": 1716
+   },
+   {
+    "type": 2,
+    "from": "server",
+    "bytes": 1658
+   },
+   {
+    "type": 8,
+    "from": "server",
+    "bytes": 6
+   },
+   {
+    "type": 11,
+    "from": "server",
+    "bytes": 7542
+   },
+   {
+    "type": 15,
+    "from": "server",
+    "bytes": 4635
+   },
+   {
+    "type": 20,
+    "from": "server",
+    "bytes": 52
+   },
+   {
+    "type": 20,
+    "from": "client",
+    "bytes": 52
+   }
+  ]
+ }
+]

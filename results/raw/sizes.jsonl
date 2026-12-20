@@ -1,0 +1,17 @@
+{"algorithm":"ML-KEM-512","public_key":800,"private_key":1632,"spki_der":822,"pkcs8_der":1730,"ciphertext_or_share":768,"shared_secret":32,"signature_min":0,"signature_max":0,"openssl_security_bits":128}
+{"algorithm":"ML-KEM-768","public_key":1184,"private_key":2400,"spki_der":1206,"pkcs8_der":2498,"ciphertext_or_share":1088,"shared_secret":32,"signature_min":0,"signature_max":0,"openssl_security_bits":192}
+{"algorithm":"ML-KEM-1024","public_key":1568,"private_key":3168,"spki_der":1590,"pkcs8_der":3266,"ciphertext_or_share":1568,"shared_secret":32,"signature_min":0,"signature_max":0,"openssl_security_bits":256}
+{"algorithm":"X25519MLKEM768","public_key":1216,"private_key":2432,"spki_der":0,"pkcs8_der":0,"ciphertext_or_share":1120,"shared_secret":64,"signature_min":0,"signature_max":0,"openssl_security_bits":192}
+{"algorithm":"X25519","public_key":32,"private_key":32,"spki_der":44,"pkcs8_der":48,"ciphertext_or_share":32,"shared_secret":32,"signature_min":0,"signature_max":0,"openssl_security_bits":128}
+{"algorithm":"ECDH-P256","public_key":65,"private_key":32,"spki_der":91,"pkcs8_der":138,"ciphertext_or_share":65,"shared_secret":32,"signature_min":0,"signature_max":0,"openssl_security_bits":128}
+{"algorithm":"ECDH-P384","public_key":97,"private_key":48,"spki_der":120,"pkcs8_der":185,"ciphertext_or_share":97,"shared_secret":48,"signature_min":0,"signature_max":0,"openssl_security_bits":192}
+{"algorithm":"RSA-2048-OAEP","public_key":294,"private_key":1218,"spki_der":294,"pkcs8_der":1218,"ciphertext_or_share":256,"shared_secret":32,"signature_min":0,"signature_max":0,"openssl_security_bits":112}
+{"algorithm":"RSA-3072-OAEP","public_key":422,"private_key":1795,"spki_der":422,"pkcs8_der":1795,"ciphertext_or_share":384,"shared_secret":32,"signature_min":0,"signature_max":0,"openssl_security_bits":128}
+{"algorithm":"ML-DSA-44","public_key":1312,"private_key":2560,"spki_der":1334,"pkcs8_der":2626,"ciphertext_or_share":0,"shared_secret":0,"signature_min":2420,"signature_max":2420,"openssl_security_bits":128}
+{"algorithm":"ML-DSA-65","public_key":1952,"private_key":4032,"spki_der":1974,"pkcs8_der":4098,"ciphertext_or_share":0,"shared_secret":0,"signature_min":3309,"signature_max":3309,"openssl_security_bits":192}
+{"algorithm":"ML-DSA-87","public_key":2592,"private_key":4896,"spki_der":2614,"pkcs8_der":4962,"ciphertext_or_share":0,"shared_secret":0,"signature_min":4627,"signature_max":4627,"openssl_security_bits":256}
+{"algorithm":"RSA-2048-PSS","public_key":294,"private_key":1217,"spki_der":294,"pkcs8_der":1217,"ciphertext_or_share":0,"shared_secret":0,"signature_min":256,"signature_max":256,"openssl_security_bits":112}
+{"algorithm":"RSA-3072-PSS","public_key":422,"private_key":1792,"spki_der":422,"pkcs8_der":1792,"ciphertext_or_share":0,"shared_secret":0,"signature_min":384,"signature_max":384,"openssl_security_bits":128}
+{"algorithm":"ECDSA-P256","public_key":65,"private_key":32,"spki_der":91,"pkcs8_der":138,"ciphertext_or_share":0,"shared_secret":0,"signature_min":69,"signature_max":72,"openssl_security_bits":128}
+{"algorithm":"ECDSA-P384","public_key":97,"private_key":48,"spki_der":120,"pkcs8_der":185,"ciphertext_or_share":0,"shared_secret":0,"signature_min":101,"signature_max":104,"openssl_security_bits":192}
+{"algorithm":"Ed25519","public_key":32,"private_key":32,"spki_der":44,"pkcs8_der":48,"ciphertext_or_share":0,"shared_secret":0,"signature_min":64,"signature_max":64,"openssl_security_bits":128}

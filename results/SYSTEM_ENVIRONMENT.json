@@ -1,0 +1,81 @@
+{
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "7.0.0-44-generic",
+  "architecture": "x86_64",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "cpu_physical_cores": 10,
+  "cpu_logical_cores": 12,
+  "performance_core_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_max_mhz": 3900.0,
+  "cpu_features": [
+    "avx2",
+    "aes",
+    "vaes",
+    "sha_ni",
+    "bmi2",
+    "adx"
+  ],
+  "governor": "powersave",
+  "turbo_enabled": true,
+  "ram_gib": 15.3,
+  "python": "3.12.3",
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+  "openssl_build": "compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG",
+  "system_openssl_untouched": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "liboqs": "0.17.0",
+  "liboqs_build": "OQS_DIST_BUILD=ON (tự chọn mã AVX2 khi chạy), OQS_USE_OPENSSL=OFF, Release",
+  "python_cryptography_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "compiler": "gcc 13.3.0",
+  "harness_cflags": "-O2 -std=gnu11 -Wall -Wextra",
+  "python_packages": {
+    "liboqs-python": "0.17.0",
+    "cryptography": "51.0.1",
+    "dilithium-py": "1.5.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0"
+  },
+  "cpu_pinning": {
+    "primitives": 2,
+    "tls_client": 0,
+    "tls_server": 2
+  },
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "git_commit": "b6d2398adee5374786a496311e2e715a652f597b",
+  "git_dirty": false,
+  "started": "2026-12-20T16:14:09+0700",
+  "profile": "full",
+  "profile_parameters": {
+    "batches": 5,
+    "n": 2000,
+    "n_slow": 40,
+    "hs": 1000,
+    "app": 200,
+    "py": 400,
+    "rej": 1000,
+    "rep": 15
+  },
+  "random_seed": 20261220,
+  "state_before": {
+    "time": "2026-12-20T16:14:09+0700",
+    "loadavg_1m": 0.7,
+    "cpu_mhz_mean": 1161,
+    "cpu_temp_c": 63.0,
+    "on_ac_power": true
+  },
+  "state_after": {
+    "time": "2026-12-20T16:23:04+0700",
+    "loadavg_1m": 1.49,
+    "cpu_mhz_mean": 750,
+    "cpu_temp_c": 61.0,
+    "on_ac_power": true
+  },
+  "duration_s": 535
+}
